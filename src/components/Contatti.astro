@@ -1,0 +1,218 @@
+---
+import { Phone, Mail, Info, Send, CircleAlert } from '@lucide/astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { site, whatsappDefaultHref } from '../config/site';
+---
+
+<section id="contatti" class="relative overflow-hidden bg-sage-50 py-24 sm:py-32" aria-labelledby="contatti-title">
+  <div class="container-x grid gap-14 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <p class="eyebrow reveal">Contatti e prenotazioni</p>
+      <h2 id="contatti-title" class="reveal mt-5 text-4xl sm:text-5xl" style="--delay:80ms">Prenota il tuo soggiorno</h2>
+      <p class="reveal mt-5 text-ink-soft" style="--delay:140ms">
+        Raccontaci quando vorresti venire a trovarci: ti risponderemo personalmente con la disponibilità e tutte le informazioni sul soggiorno.
+      </p>
+
+      <ul class="mt-9 space-y-3">
+        <li class="reveal" style="--delay:180ms">
+          <a href={site.contact.phoneHref} class="group flex items-center gap-4 rounded-soft bg-white p-4 shadow-soft transition duration-300 hover:-translate-y-0.5 hover:shadow-lift">
+            <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-terra text-white"><Phone size={20} aria-hidden="true" /></span>
+            <span><span class="block text-xs font-semibold tracking-[0.18em] text-ink-soft uppercase">Chiama ora</span><span class="block text-lg font-semibold">{site.contact.phoneDisplay}</span></span>
+          </a>
+        </li>
+        <li class="reveal" style="--delay:230ms">
+          <a href={whatsappDefaultHref} target="_blank" rel="noopener" class="group flex items-center gap-4 rounded-soft bg-white p-4 shadow-soft transition duration-300 hover:-translate-y-0.5 hover:shadow-lift">
+            <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white"><WhatsAppIcon size={22} /></span>
+            <span><span class="block text-xs font-semibold tracking-[0.18em] text-ink-soft uppercase">Scrivici su WhatsApp</span><span class="block text-lg font-semibold">{site.contact.phoneDisplay}</span></span>
+          </a>
+        </li>
+        <li class="reveal" style="--delay:280ms">
+          <a href={`mailto:${site.contact.email}`} class="group flex items-center gap-4 rounded-soft bg-white p-4 shadow-soft transition duration-300 hover:-translate-y-0.5 hover:shadow-lift">
+            <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sage-700 text-white"><Mail size={20} aria-hidden="true" /></span>
+            <span class="min-w-0"><span class="block text-xs font-semibold tracking-[0.18em] text-ink-soft uppercase">Invia email</span><span class="block truncate text-lg font-semibold">{site.contact.email}</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="reveal lg:col-span-7" style="--delay:120ms">
+      <form id="booking-form" class="rounded-soft bg-white p-6 shadow-lift sm:p-10" novalidate aria-describedby="form-note">
+        <h3 class="text-3xl">Richiesta di disponibilità</h3>
+        <p id="form-note" class="mt-3 flex gap-2.5 rounded-xl bg-sand/60 p-4 text-sm text-ink-soft">
+          <Info size={18} class="mt-0.5 shrink-0 text-sage-700" aria-hidden="true" />
+          <span>L’invio costituisce una <strong>richiesta di disponibilità</strong> e non una prenotazione confermata. Il messaggio viene preparato su WhatsApp (o via email): i dati non vengono salvati da questo sito.</span>
+        </p>
+
+        <div class="mt-7 grid gap-5 sm:grid-cols-2">
+          <div class="sm:col-span-2">
+            <label for="f-name" class="field-label">Nome e cognome <span aria-hidden="true" class="text-terra">*</span></label>
+            <input id="f-name" name="name" type="text" class="field" autocomplete="name" required minlength="2" aria-describedby="e-name" />
+            <p id="e-name" class="field-error" data-msg="Inserisci nome e cognome."></p>
+          </div>
+          <div>
+            <label for="f-email" class="field-label">Email <span aria-hidden="true" class="text-terra">*</span></label>
+            <input id="f-email" name="email" type="email" class="field" autocomplete="email" required aria-describedby="e-email" />
+            <p id="e-email" class="field-error" data-msg="Inserisci un indirizzo email valido."></p>
+          </div>
+          <div>
+            <label for="f-phone" class="field-label">Telefono <span aria-hidden="true" class="text-terra">*</span></label>
+            <input id="f-phone" name="phone" type="tel" class="field" autocomplete="tel" inputmode="tel" required pattern="[+0-9 ()\-]{6,20}" aria-describedby="e-phone" />
+            <p id="e-phone" class="field-error" data-msg="Inserisci un numero di telefono valido."></p>
+          </div>
+          <div>
+            <label for="f-arrival" class="field-label">Data di arrivo <span aria-hidden="true" class="text-terra">*</span></label>
+            <input id="f-arrival" name="arrival" type="date" class="field" required aria-describedby="e-arrival" />
+            <p id="e-arrival" class="field-error" data-msg="Scegli una data di arrivo a partire da oggi."></p>
+          </div>
+          <div>
+            <label for="f-departure" class="field-label">Data di partenza <span aria-hidden="true" class="text-terra">*</span></label>
+            <input id="f-departure" name="departure" type="date" class="field" required aria-describedby="e-departure" />
+            <p id="e-departure" class="field-error" data-msg="La partenza deve essere successiva all’arrivo."></p>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="f-guests" class="field-label">Numero di ospiti <span aria-hidden="true" class="text-terra">*</span></label>
+            <input id="f-guests" name="guests" type="number" class="field sm:max-w-[12rem]" min="1" step="1" inputmode="numeric" required aria-describedby="e-guests" />
+            <p id="e-guests" class="field-error" data-msg="Indica il numero di ospiti (almeno 1)."></p>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="f-message" class="field-label">Messaggio o richieste particolari</label>
+            <textarea id="f-message" name="message" rows="4" class="field resize-y" placeholder="Es. letto aggiuntivo o lettino, orario di arrivo, noleggio e-bike…"></textarea>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="flex items-start gap-3 text-sm text-ink-soft">
+              <input id="f-privacy" name="privacy" type="checkbox" required class="mt-1 h-5 w-5 shrink-0 rounded accent-sage-700" aria-describedby="e-privacy" />
+              <span>Ho letto l’<a href="/privacy-policy" target="_blank" class="font-semibold text-sage-700 underline underline-offset-4">informativa privacy</a> e acconsento all’uso dei miei dati per ricevere una risposta alla richiesta. <span aria-hidden="true" class="text-terra">*</span></span>
+            </label>
+            <p id="e-privacy" class="field-error" data-msg="È necessario accettare l’informativa privacy."></p>
+          </div>
+        </div>
+
+        <div id="form-errors" class="mt-6 hidden items-start gap-2.5 rounded-xl bg-red-50 p-4 text-sm font-medium text-red-900" role="alert">
+          <CircleAlert size={18} class="mt-0.5 shrink-0" aria-hidden="true" /><span>Controlla i campi evidenziati.</span>
+        </div>
+        <div id="form-success" class="mt-6 hidden rounded-xl bg-sage-100 p-4 text-sm font-medium text-sage-900" role="status"></div>
+
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <button type="submit" data-channel="whatsapp" class="btn flex-1 bg-[#1f8f4c] text-white shadow-soft hover:-translate-y-0.5 hover:bg-[#187a40]">
+            <WhatsAppIcon size={20} /> Invia richiesta su WhatsApp
+          </button>
+          <button type="submit" data-channel="email" class="btn btn-outline flex-1">
+            <Send size={18} aria-hidden="true" /> Invia via email
+          </button>
+        </div>
+        <p class="mt-4 text-xs text-ink-soft"><span class="text-terra">*</span> Campi obbligatori</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ waNumber: site.contact.whatsappNumber, email: site.contact.email, siteName: site.name }}>
+  const form = document.getElementById('booking-form');
+  const $ = (id) => document.getElementById(id);
+  const arrival = $('f-arrival');
+  const departure = $('f-departure');
+
+  const iso = (d) => {
+    const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+    return z.toISOString().slice(0, 10);
+  };
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  arrival.min = iso(today);
+  const tomorrow = new Date(today); tomorrow.setDate(today.getDate() + 1);
+  departure.min = iso(tomorrow);
+
+  const syncDeparture = () => {
+    if (!arrival.value) return;
+    const next = new Date(arrival.value + 'T00:00:00'); next.setDate(next.getDate() + 1);
+    departure.min = iso(next);
+    if (departure.value && departure.value <= arrival.value) departure.value = '';
+  };
+  arrival.addEventListener('input', syncDeparture);
+  arrival.addEventListener('change', syncDeparture);
+
+  const fmt = (v) => new Date(v + 'T00:00:00').toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
+
+  const setError = (input, show) => {
+    const err = $(input.getAttribute('aria-describedby'));
+    input.setAttribute('aria-invalid', show ? 'true' : 'false');
+    err.textContent = show ? err.dataset.msg : '';
+    err.classList.toggle('is-visible', show);
+  };
+
+  const checks = {
+    'f-name': (el) => el.value.trim().length >= 2,
+    'f-email': (el) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()),
+    'f-phone': (el) => /^[+0-9 ()-]{6,20}$/.test(el.value.trim()) && el.value.replace(/\D/g, '').length >= 6,
+    'f-arrival': (el) => !!el.value && el.value >= iso(today),
+    'f-departure': (el) => !!el.value && !!arrival.value && el.value > arrival.value,
+    'f-guests': (el) => Number.isInteger(Number(el.value)) && Number(el.value) >= 1,
+    'f-privacy': (el) => el.checked,
+  };
+
+  const validate = () => {
+    let firstBad = null;
+    for (const [id, fn] of Object.entries(checks)) {
+      const el = $(id);
+      const ok = fn(el);
+      setError(el, !ok);
+      if (!ok && !firstBad) firstBad = el;
+    }
+    return firstBad;
+  };
+
+  // validazione "live" dopo il primo tentativo
+  let tried = false;
+  const live = (e) => {
+    if (!tried) return;
+    const id = e.target.id;
+    if (checks[id]) setError(e.target, !checks[id](e.target));
+    if (id === 'f-arrival') setError(departure, !checks['f-departure'](departure));
+  };
+  form.addEventListener('input', live);
+  form.addEventListener('change', live);
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    tried = true;
+    const channel = e.submitter?.dataset.channel || 'whatsapp';
+    const bad = validate();
+    $('form-errors').classList.toggle('hidden', !bad);
+    $('form-errors').classList.toggle('flex', !!bad);
+    $('form-success').classList.add('hidden');
+    if (bad) { bad.focus(); return; }
+
+    const d = Object.fromEntries(new FormData(form));
+    const nights = Math.round((new Date(d.departure) - new Date(d.arrival)) / 86400000);
+    const lines = [
+      `Buongiorno, vorrei ricevere informazioni sulla disponibilità per un soggiorno presso ${siteName}.`,
+      '',
+      `Nome: ${d.name.trim()}`,
+      `Email: ${d.email.trim()}`,
+      `Telefono: ${d.phone.trim()}`,
+      `Arrivo: ${fmt(d.arrival)}`,
+      `Partenza: ${fmt(d.departure)} (${nights} ${nights === 1 ? 'notte' : 'notti'})`,
+      `Ospiti: ${d.guests}`,
+    ];
+    if (d.message.trim()) lines.push('', `Richieste: ${d.message.trim()}`);
+    lines.push('', 'Grazie!');
+    const text = lines.join('\n');
+
+    let url;
+    if (channel === 'email') {
+      url = `mailto:${email}?subject=${encodeURIComponent('Richiesta disponibilità – ' + siteName)}&body=${encodeURIComponent(text)}`;
+      window.location.href = url;
+    } else {
+      url = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+      // window.open con 'noopener' restituisce sempre null: azzero opener manualmente
+      const w = window.open(url, '_blank');
+      if (w) w.opener = null;
+      else window.location.href = url;
+    }
+    const ok = $('form-success');
+    ok.textContent = channel === 'email'
+      ? 'Abbiamo preparato la tua email: controlla il programma di posta e premi “Invia”. Ti risponderemo al più presto.'
+      : 'Abbiamo preparato il messaggio su WhatsApp: premi “Invia” nella chat per inoltrare la richiesta. Ti risponderemo al più presto.';
+    ok.classList.remove('hidden');
+  });
+</script>

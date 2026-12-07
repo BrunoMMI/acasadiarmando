@@ -1,0 +1,99 @@
+---
+import '../styles/global.css';
+import { site } from '../config/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  /** Header trasparente sopra l'hero (solo homepage) */
+  overlayHeader?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description = site.description, noindex = false, overlayHeader = false, jsonLd } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site);
+const ogImage = new URL('/og-image.jpg', Astro.site);
+---
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.remove('no-js');</script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#faf7f0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name} – esterno della struttura con giardino`} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body class="min-h-dvh">
+    <a href="#main" class="sr-only z-[100] rounded-full bg-ink px-5 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+      Vai al contenuto
+    </a>
+    <Header overlay={overlayHeader} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFloat />
+
+    <script>
+      // Fade-in allo scroll
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-visible');
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+      );
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      // Parallasse leggera (disattivata con prefers-reduced-motion)
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const items = [...document.querySelectorAll<HTMLElement>('[data-parallax]')];
+      if (items.length && !reduce.matches) {
+        let ticking = false;
+        const update = () => {
+          const vh = window.innerHeight;
+          for (const el of items) {
+            const r = el.parentElement!.getBoundingClientRect();
+            if (r.bottom < -100 || r.top > vh + 100) continue;
+            const speed = parseFloat(el.dataset.parallax || '0.08');
+            const offset = (r.top + r.height / 2 - vh / 2) * -speed;
+            el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.12)`;
+          }
+          ticking = false;
+        };
+        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+        window.addEventListener('resize', update, { passive: true });
+        update();
+      }
+    </script>
+  </body>
+</html>

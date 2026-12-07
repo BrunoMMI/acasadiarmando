@@ -1,0 +1,155 @@
+---
+import { Image } from 'astro:assets';
+import { Menu, X, Phone } from '@lucide/astro';
+import { site } from '../config/site';
+import logoDark from '../assets/logo/logo-dark.png';
+import logoLight from '../assets/logo/logo-light.png';
+
+interface Props { overlay?: boolean }
+const { overlay = false } = Astro.props;
+---
+
+<header
+  id="site-header"
+  data-overlay={overlay ? 'true' : 'false'}
+  class:list={['fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,padding] duration-500', overlay ? 'is-top' : 'is-solid']}
+>
+  <div class="container-x flex items-center justify-between gap-6 py-3 transition-[padding] duration-500 header-inner">
+    <a href="/#home" class="relative block h-14 w-[71px] shrink-0 sm:h-16 sm:w-[81px]" aria-label={`${site.name} – torna alla home`}>
+      <Image src={logoLight} alt="" widths={[160, 240]} sizes="81px" class="logo-light absolute inset-0 h-full w-full object-contain transition-opacity duration-500" loading="eager" />
+      <Image src={logoDark} alt="" widths={[160, 240]} sizes="81px" class="logo-dark absolute inset-0 h-full w-full object-contain transition-opacity duration-500" loading="eager" />
+    </a>
+
+    <nav aria-label="Navigazione principale" class="hidden lg:block">
+      <ul class="flex items-center gap-1 xl:gap-2">
+        {site.nav.map((item) => (
+          <li>
+            <a href={item.href} class="nav-link relative rounded-full px-3 py-2 text-[0.92rem] font-medium transition-colors duration-300">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={site.contact.phoneHref} class="nav-icon hidden h-11 w-11 items-center justify-center rounded-full transition sm:inline-flex lg:hidden xl:inline-flex" aria-label={`Chiama ${site.contact.phoneDisplay}`}>
+        <Phone size={18} aria-hidden="true" />
+      </a>
+      <a href="/#contatti" class="btn btn-primary hidden !min-h-11 !px-5 !py-2.5 sm:inline-flex">Prenota Ora</a>
+      <button
+        type="button"
+        id="menu-open"
+        class="nav-icon inline-flex h-12 w-12 items-center justify-center rounded-full transition lg:hidden"
+        aria-label="Apri il menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <Menu size={24} aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Menu mobile -->
+<div id="mobile-menu" class="fixed inset-0 z-[60] invisible lg:hidden" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <div data-close class="menu-backdrop absolute inset-0 bg-ink/40 opacity-0 backdrop-blur-sm transition-opacity duration-500"></div>
+  <div class="menu-panel absolute inset-y-0 right-0 flex w-full max-w-sm translate-x-full flex-col bg-ivory shadow-lift transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+    <div class="flex items-center justify-between px-6 py-4">
+      <Image src={logoDark} alt={site.name} widths={[160, 240]} sizes="71px" class="h-14 w-auto" />
+      <button type="button" data-close class="inline-flex h-12 w-12 items-center justify-center rounded-full hover:bg-sand" aria-label="Chiudi il menu">
+        <X size={24} aria-hidden="true" />
+      </button>
+    </div>
+    <nav aria-label="Navigazione mobile" class="flex-1 overflow-y-auto px-6 pt-4">
+      <ul class="space-y-1">
+        {site.nav.map((item, i) => (
+          <li class="menu-item" style={`--i:${i}`}>
+            <a href={item.href} data-close class="block border-b border-ink/10 py-4 font-serif text-3xl text-ink transition-colors hover:text-terra">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="space-y-3 px-6 pt-6 pb-8">
+      <a href="/#contatti" data-close class="btn btn-primary w-full">Prenota Ora</a>
+      <a href={site.contact.phoneHref} class="btn btn-outline w-full"><Phone size={18} aria-hidden="true" /> {site.contact.phoneDisplay}</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  #site-header.is-solid,
+  #site-header.is-scrolled {
+    background: rgb(250 247 240 / 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 rgb(31 33 28 / 0.06), 0 10px 30px -20px rgb(31 33 28 / 0.35);
+  }
+  #site-header.is-scrolled .header-inner { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+
+  /* stato trasparente sopra l'hero */
+  #site-header.is-top:not(.is-scrolled) {
+    background: linear-gradient(to bottom, rgb(20 22 18 / 0.45), transparent);
+  }
+  #site-header.is-top:not(.is-scrolled) .logo-dark { opacity: 0; }
+  #site-header:is(.is-solid, .is-scrolled) .logo-light { opacity: 0; }
+  #site-header.is-top:not(.is-scrolled) :is(.nav-link, .nav-icon) { color: #fff; }
+  #site-header.is-top:not(.is-scrolled) .nav-link:hover,
+  #site-header.is-top:not(.is-scrolled) .nav-icon:hover { background: rgb(255 255 255 / 0.14); }
+
+  #site-header:is(.is-solid, .is-scrolled) :is(.nav-link, .nav-icon) { color: var(--color-ink); }
+  #site-header:is(.is-solid, .is-scrolled) .nav-link:hover,
+  #site-header:is(.is-solid, .is-scrolled) .nav-icon:hover { background: var(--color-sand); }
+
+  #mobile-menu.is-open { visibility: visible; }
+  #mobile-menu.is-open .menu-backdrop { opacity: 1; }
+  #mobile-menu.is-open .menu-panel { translate: 0 0; }
+  #mobile-menu { transition: visibility 0s linear 0.5s; }
+  #mobile-menu.is-open { transition: visibility 0s; }
+  .menu-item { opacity: 0; transform: translateX(16px); transition: opacity 0.5s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  #mobile-menu.is-open .menu-item { opacity: 1; transform: none; transition-delay: calc(120ms + var(--i) * 50ms); }
+</style>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const menu = document.getElementById('mobile-menu')!;
+  const openBtn = document.getElementById('menu-open')!;
+  let lastFocus: HTMLElement | null = null;
+
+  const open = () => {
+    lastFocus = document.activeElement as HTMLElement;
+    menu.removeAttribute('inert');
+    menu.classList.add('is-open');
+    openBtn.setAttribute('aria-expanded', 'true');
+    document.documentElement.style.overflow = 'hidden';
+    setTimeout(() => menu.querySelector<HTMLElement>('.menu-panel button')?.focus(), 50);
+  };
+  const close = () => {
+    if (!menu.classList.contains('is-open')) return;
+    menu.classList.remove('is-open');
+    menu.setAttribute('inert', '');
+    openBtn.setAttribute('aria-expanded', 'false');
+    document.documentElement.style.overflow = '';
+    lastFocus?.focus({ preventScroll: true });
+  };
+
+  openBtn.addEventListener('click', open);
+  menu.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', close));
+  document.addEventListener('keydown', (e) => {
+    if (!menu.classList.contains('is-open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') {
+      const f = [...menu.querySelectorAll<HTMLElement>('a, button')];
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (m) => m.matches && close());
+</script>

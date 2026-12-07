@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+---
+<Base title={`Pagina non trovata | ${site.name}`} noindex>
+  <section class="container-x flex min-h-[70vh] flex-col items-center justify-center pt-32 pb-20 text-center">
+    <p class="eyebrow justify-center">Errore 404</p>
+    <h1 class="mt-5 text-5xl sm:text-6xl">Questa pagina non esiste</h1>
+    <p class="mt-4 max-w-md text-ink-soft">Forse il link è cambiato. Torna alla home per scoprire la struttura e richiedere la disponibilità.</p>
+    <a href="/" class="btn btn-primary mt-8">Torna alla home</a>
+  </section>
+</Base>

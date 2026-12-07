@@ -1,0 +1,23 @@
+---
+/** Icone non presenti in Lucide, disegnate con lo stesso stile (stroke 2, 24x24). */
+interface Props { name: 'bike' | 'iron' | 'dishwasher'; size?: number; class?: string }
+const { name, size = 24, class: cls = '' } = Astro.props;
+---
+<svg class={cls} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {name === 'bike' && (
+    <Fragment>
+      <circle cx="18.5" cy="17.5" r="3.5" /><circle cx="5.5" cy="17.5" r="3.5" /><circle cx="15" cy="5" r="1" />
+      <path d="M12 17.5V14l-3-3 4-3 2 3h2" /><path d="M10.5 4.5 9 2.5" />
+    </Fragment>
+  )}
+  {name === 'iron' && (
+    <Fragment>
+      <path d="M3 18h17a1 1 0 0 0 1-1v-3a6 6 0 0 0-6-6H9" /><path d="M3 18a8 8 0 0 1 8-8h7" /><path d="M9 8V5h7" /><path d="M8 14h.01M12 14h.01" />
+    </Fragment>
+  )}
+  {name === 'dishwasher' && (
+    <Fragment>
+      <rect x="4" y="2" width="16" height="20" rx="2" /><path d="M4 7h16" /><path d="M8 4.5h.01M11 4.5h.01" /><circle cx="12" cy="14" r="4" /><path d="M10.5 13.2a1.8 1.8 0 0 1 2.5-.7" />
+    </Fragment>
+  )}
+</svg>

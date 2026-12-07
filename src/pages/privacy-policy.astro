@@ -1,0 +1,54 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../config/site';
+const updated = new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<LegalPage title={`Privacy Policy | ${site.name}`} heading="Privacy Policy" description={`Informativa sul trattamento dei dati personali di ${site.name}, B&B a Gioia Sannitica (CE).`}>
+  <p>Informativa ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 (GDPR). Ultimo aggiornamento: {updated}.</p>
+
+  <h2>1. Titolare del trattamento</h2>
+  <p>
+    Titolare: <span class="todo">[nome e cognome / ragione sociale]</span><br />
+    Sede: <span class="todo">[indirizzo completo]</span><br />
+    Codice fiscale / P.IVA: <span class="todo">[da inserire, se presente]</span><br />
+    Email: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> · Telefono: <a href={site.contact.phoneHref}>{site.contact.phoneDisplay}</a>
+  </p>
+
+  <h2>2. Dati trattati</h2>
+  <h3>Dati forniti volontariamente</h3>
+  <p>
+    Il modulo “Richiesta di disponibilità” presente sul sito <strong>non invia né memorizza dati su server del sito</strong>: si limita a comporre un messaggio con i dati inseriti (nome, email, telefono, date, numero di ospiti, eventuali richieste) che l’utente può decidere di inviare tramite WhatsApp o tramite il proprio programma di posta elettronica. I dati vengono quindi ricevuti dal Titolare solo nel momento in cui l’utente invia il messaggio.
+  </p>
+  <p>Allo stesso modo vengono trattati i dati comunicati contattando il Titolare per telefono, email o WhatsApp.</p>
+  <h3>Dati di navigazione</h3>
+  <p>
+    I sistemi che ospitano il sito possono acquisire, in modo automatico, alcuni dati tecnici (ad esempio indirizzo IP, tipo di browser, data e ora della richiesta) necessari al funzionamento e alla sicurezza del servizio. Fornitore di hosting: <span class="todo">[nome del fornitore di hosting]</span>.
+  </p>
+
+  <h2>3. Finalità e base giuridica</h2>
+  <ul>
+    <li>Rispondere alle richieste di informazioni e di disponibilità e gestire le eventuali trattative precontrattuali (art. 6.1.b GDPR).</li>
+    <li>Adempiere agli obblighi di legge connessi al soggiorno, ad esempio la comunicazione delle generalità degli ospiti all’autorità di pubblica sicurezza e gli obblighi fiscali (art. 6.1.c GDPR).</li>
+    <li>Garantire il funzionamento e la sicurezza del sito (art. 6.1.f GDPR).</li>
+  </ul>
+
+  <h2>4. Servizi di terze parti</h2>
+  <ul>
+    <li><strong>WhatsApp</strong> (WhatsApp Ireland Ltd.): utilizzato solo se l’utente sceglie di contattare il Titolare tramite WhatsApp; si applica l’informativa privacy di WhatsApp.</li>
+    <li><strong>Google Maps</strong> (Google Ireland Ltd.): la mappa viene caricata <strong>solo dopo il clic</strong> dell’utente su “Carica la mappa”; da quel momento si applica l’informativa privacy di Google.</li>
+  </ul>
+
+  <h2>5. Conservazione dei dati</h2>
+  <p>I dati relativi alle richieste sono conservati per il tempo necessario a fornire risposta e, in caso di soggiorno, per i periodi previsti dalla normativa applicabile. <span class="todo">[indicare i tempi di conservazione adottati]</span></p>
+
+  <h2>6. Destinatari</h2>
+  <p>I dati non sono diffusi. Possono essere comunicati a soggetti che forniscono servizi al Titolare (ad esempio consulenti, fornitori tecnici) e alle autorità nei casi previsti dalla legge. <span class="todo">[completare se necessario]</span></p>
+
+  <h2>7. Diritti dell’interessato</h2>
+  <p>
+    L’interessato può chiedere in qualsiasi momento l’accesso ai propri dati, la rettifica, la cancellazione, la limitazione del trattamento, la portabilità e opporsi al trattamento (artt. 15–22 GDPR), scrivendo a <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>. Ha inoltre diritto di proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">www.garanteprivacy.it</a>).
+  </p>
+
+  <h2>8. Cookie</h2>
+  <p>Per informazioni sui cookie consulta la <a href="/cookie-policy">Cookie Policy</a>.</p>
+</LegalPage>

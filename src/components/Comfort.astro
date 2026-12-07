@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import { BedDouble, Sofa, Snowflake, Wifi, Tv, Shirt, CookingPot, Refrigerator, WashingMachine, Baby } from '@lucide/astro';
+import CustomIcon from './CustomIcon.astro';
+import { photo } from '../data/photos';
+
+type Item = { title: string; text: string; icon?: any; custom?: 'iron' | 'dishwasher' };
+
+const groups: { title: string; intro: string; items: Item[] }[] = [
+  {
+    title: 'Riposo e comfort',
+    intro: 'Per dormire bene e sentirsi a casa.',
+    items: [
+      { icon: BedDouble, title: 'Camera da letto', text: 'Spaziosa e luminosa, con letto matrimoniale.' },
+      { icon: Baby, title: 'Letto aggiuntivo o lettino', text: 'Possibilità di aggiungere un letto supplementare oppure un lettino.' },
+      { icon: Sofa, title: 'Divano letto', text: 'Una soluzione comoda per un ospite in più.' },
+      { icon: Snowflake, title: 'Aria condizionata', text: 'Per un clima sempre piacevole.' },
+      { icon: Shirt, title: 'Biancheria', text: 'Biancheria da letto e da bagno fornita.' },
+    ],
+  },
+  {
+    title: 'Cucina e praticità',
+    intro: 'Tutto il necessario anche per soggiorni più lunghi.',
+    items: [
+      { icon: CookingPot, title: 'Angolo cottura attrezzato', text: 'Per preparare i pasti in libertà.' },
+      { icon: Refrigerator, title: 'Frigorifero', text: 'Per conservare la spesa e i prodotti del territorio.' },
+      { custom: 'dishwasher', title: 'Lavastoviglie', text: 'Meno faccende, più tempo per te.' },
+      { icon: WashingMachine, title: 'Lavatrice', text: 'Comoda per i soggiorni di più giorni.' },
+      { custom: 'iron', title: 'Ferro da stiro', text: 'Per avere sempre tutto in ordine.' },
+    ],
+  },
+  {
+    title: 'Tecnologia e connettività',
+    intro: 'Connessi quando serve.',
+    items: [
+      { icon: Wifi, title: 'Wi-Fi gratuito', text: 'Connessione internet senza costi aggiuntivi.' },
+      { icon: Tv, title: 'TV', text: 'Per le serate di relax.' },
+    ],
+  },
+];
+
+const shots = [photo('A7V05340'), photo('A7V05288'), photo('A7V05317')];
+---
+
+<section id="servizi" class="relative bg-cream py-24 sm:py-32" aria-labelledby="servizi-title">
+  <div class="container-x">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="eyebrow reveal justify-center">Sistemazione e comfort</p>
+      <h2 id="servizi-title" class="reveal mt-5 text-4xl sm:text-5xl" style="--delay:80ms">Ambienti curati, pensati per il tuo benessere</h2>
+      <p class="reveal mt-5 text-ink-soft" style="--delay:140ms">
+        Interni luminosi, arredi moderni e dotazioni pratiche: tutto ciò che serve per un soggiorno rilassante, che sia un weekend o una vacanza più lunga.
+      </p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-3 gap-3 sm:gap-5">
+      {shots.map((s, i) => (
+        <figure class:list={['reveal img-zoom overflow-hidden rounded-soft shadow-soft', i === 1 ? 'aspect-[3/4] sm:aspect-[4/5]' : 'aspect-[3/4] sm:aspect-[4/5] sm:mt-10']} style={`--delay:${i * 90}ms`}>
+          <Image src={s.src} alt={s.alt} widths={[240, 400, 600, 800]} sizes="(min-width:1280px) 400px, 33vw" class="h-full w-full object-cover" />
+        </figure>
+      ))}
+    </div>
+
+    <div class="mt-16 grid gap-6 lg:grid-cols-3">
+      {groups.map((g, gi) => (
+        <div class="reveal rounded-soft bg-ivory p-6 shadow-soft sm:p-8" style={`--delay:${gi * 100}ms`}>
+          <h3 class="text-3xl">{g.title}</h3>
+          <p class="mt-1 text-sm text-ink-soft">{g.intro}</p>
+          <ul class="mt-6 space-y-2">
+            {g.items.map((it) => (
+              <li class="group flex gap-4 rounded-xl p-3 transition duration-300 hover:bg-white hover:shadow-soft">
+                <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sage-100 text-sage-700 transition duration-300 group-hover:bg-sage-700 group-hover:text-white">
+                  {it.custom ? <CustomIcon name={it.custom} size={20} /> : <it.icon size={20} aria-hidden="true" />}
+                </span>
+                <span>
+                  <span class="block font-semibold leading-snug">{it.title}</span>
+                  <span class="block text-sm leading-relaxed text-ink-soft">{it.text}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

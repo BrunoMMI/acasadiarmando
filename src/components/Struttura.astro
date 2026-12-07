@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import { HeartHandshake, Sofa, Trees } from '@lucide/astro';
+import { photo } from '../data/photos';
+
+const a = photo('A7V05295');
+const b = photo('A7V05240');
+const c = photo('A7V05212');
+
+const pillars = [
+  { icon: HeartHandshake, title: 'Ospitalità', text: 'Un’accoglienza semplice e attenta, come quando si arriva a casa di amici.' },
+  { icon: Sofa, title: 'Comfort', text: 'Ambienti luminosi, arredi curati e tutto il necessario per sentirsi a proprio agio.' },
+  { icon: Trees, title: 'Natura', text: 'Prato, alberi e vista sulle colline: il ritmo lento della campagna casertana.' },
+];
+---
+
+<section id="struttura" class="relative overflow-hidden py-24 sm:py-32" aria-labelledby="struttura-title">
+  <div class="container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <p class="eyebrow reveal">La Struttura</p>
+      <h2 id="struttura-title" class="reveal mt-5 text-4xl sm:text-5xl lg:text-[3.6rem]" style="--delay:80ms">
+        Il piacere di sentirsi a casa, <em class="text-sage-700">immersi nella tranquillità</em>
+      </h2>
+      <div class="reveal mt-7 space-y-5 text-ink-soft" style="--delay:160ms">
+        <p>
+          <strong class="font-semibold text-ink">A Casa di Armando Relays</strong> è un B&B a Gioia Sannitica, sulle colline della provincia di Caserta: un luogo pensato per chi desidera rallentare, respirare aria buona e concedersi qualche giorno di vero riposo.
+        </p>
+        <p>
+          Gli spazi interni sono luminosi e funzionali, arredati con gusto e cura dei dettagli. All’esterno, un ampio giardino e una grande area verde invitano a trascorrere il tempo all’aria aperta: un caffè al sole, un pranzo sotto il portico, una lettura all’ombra degli alberi.
+        </p>
+        <p>Qui il tempo scorre più lento, e ogni ospite è accolto come in famiglia.</p>
+      </div>
+      <a href="#servizi" class="btn btn-outline reveal mt-9" style="--delay:220ms">Scopri i comfort</a>
+    </div>
+
+    <div class="relative lg:col-span-7">
+      <div class="grid grid-cols-12 gap-4 sm:gap-5">
+        <figure class="reveal img-zoom relative col-span-12 aspect-[4/3] overflow-hidden rounded-soft shadow-lift sm:col-span-8">
+          <Image src={a.src} alt={a.alt} widths={[480, 720, 960, 1280]} sizes="(min-width:1024px) 38vw, (min-width:640px) 64vw, 100vw" class="h-full w-full object-cover" />
+        </figure>
+        <figure class="reveal img-zoom relative col-span-6 aspect-[3/4] overflow-hidden rounded-soft shadow-soft sm:col-span-4 sm:mt-16" style="--delay:120ms">
+          <Image src={c.src} alt={c.alt} widths={[320, 480, 640]} sizes="(min-width:1024px) 19vw, (min-width:640px) 32vw, 50vw" class="h-full w-full object-cover object-[35%_50%]" />
+        </figure>
+        <figure class="reveal img-zoom relative col-span-6 aspect-[3/4] overflow-hidden rounded-soft shadow-soft sm:col-span-5 sm:col-start-3 sm:-mt-10 sm:aspect-[4/3]" style="--delay:200ms">
+          <Image src={b.src} alt={b.alt} widths={[320, 480, 720, 960]} sizes="(min-width:1024px) 24vw, (min-width:640px) 40vw, 50vw" class="h-full w-full object-cover" />
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-x mt-20 sm:mt-28">
+    <ul class="grid gap-5 sm:grid-cols-3">
+      {pillars.map(({ icon: Icon, title, text }, i) => (
+        <li class="reveal rounded-soft border border-ink/8 bg-white/70 p-7 shadow-soft transition duration-500 hover:-translate-y-1 hover:shadow-lift" style={`--delay:${i * 100}ms`}>
+          <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-sage-100 text-sage-700"><Icon size={22} aria-hidden="true" /></span>
+          <h3 class="mt-5 text-2xl">{title}</h3>
+          <p class="mt-2 text-[0.97rem] text-ink-soft">{text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

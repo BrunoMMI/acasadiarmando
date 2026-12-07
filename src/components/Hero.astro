@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import { MapPin } from '@lucide/astro';
+import { site } from '../config/site';
+import { photo } from '../data/photos';
+
+const hero = photo('A7V05365');
+---
+
+<section id="home" class="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-sage-900 text-white sm:items-center" aria-labelledby="hero-title">
+  <div class="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="parallax absolute inset-0" data-parallax="0.12">
+      <Image
+        src={hero.src}
+        alt=""
+        widths={[640, 960, 1280, 1600, 2000, 2400]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="hero-zoom h-full w-full object-cover object-[60%_55%]"
+      />
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/20 to-black/65"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(0_0_0/0.25),transparent_70%)]"></div>
+  </div>
+
+  <div class="container-x pt-32 pb-28 sm:pb-24">
+    <div class="hero-in mx-auto max-w-4xl text-center">
+      <p class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 py-1.5 text-[0.66rem] font-semibold tracking-[0.12em] whitespace-nowrap uppercase backdrop-blur-sm sm:px-4 sm:text-[0.8rem] sm:tracking-[0.2em]">
+        <MapPin size={14} aria-hidden="true" /> {site.location}
+      </p>
+      <h1 id="hero-title" class="mt-6 text-[2.9rem] leading-[1.02] font-medium drop-shadow-[0_2px_24px_rgb(0_0_0/0.35)] sm:text-7xl lg:text-8xl">
+        A Casa di Armando <em class="font-normal text-sand">Relays</em>
+      </h1>
+      <p class="mx-auto mt-5 max-w-xl text-lg text-white/90 sm:text-xl">{site.tagline}</p>
+      <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="#contatti" class="btn btn-primary w-full max-w-xs sm:w-auto">Prenota il tuo soggiorno</a>
+        <a href="#struttura" class="btn btn-ghost-light w-full max-w-xs sm:w-auto">Scopri la struttura</a>
+      </div>
+      <p class="sr-only">B&B a Gioia Sannitica, in provincia di Caserta.</p>
+    </div>
+  </div>
+
+  <a href="#struttura" class="scroll-cue absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[0.7rem] font-semibold tracking-[0.25em] text-white/80 uppercase sm:flex" aria-label="Scorri alla sezione La Struttura">
+    Scorri
+    <span class="relative block h-10 w-6 rounded-full border border-white/60" aria-hidden="true">
+      <span class="absolute top-2 left-1/2 block h-2 w-0.5 -translate-x-1/2 rounded-full bg-white"></span>
+    </span>
+  </a>
+</section>

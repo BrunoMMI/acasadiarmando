@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import { Phone, Mail, MapPin } from '@lucide/astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { site, whatsappDefaultHref } from '../config/site';
+import logoLight from '../assets/logo/logo-light.png';
+
+const year = new Date().getFullYear();
+const { legal, social } = site;
+const legalItems = [
+  ['Titolare', legal.owner],
+  ['P.IVA', legal.vat],
+  ['CIN', legal.cin],
+  ['CIR', legal.cir],
+].filter(([, v]) => v);
+---
+
+<footer class="relative overflow-hidden bg-sage-900 text-white/80">
+  <div class="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:py-20">
+    <div class="lg:col-span-4">
+      <Image src={logoLight} alt={site.name} widths={[240, 400]} sizes="150px" class="h-auto w-[150px]" />
+      <p class="mt-6 max-w-sm text-[0.95rem] leading-relaxed">
+        Un B&B immerso nel verde di Gioia Sannitica, in provincia di Caserta: ambienti curati, un ampio giardino e la tranquillità della campagna.
+      </p>
+      {(social.instagram || social.facebook) && (
+        <div class="mt-6 flex gap-3 text-sm">
+          {social.instagram && <a href={social.instagram} target="_blank" rel="noopener" class="rounded-full border border-white/20 px-4 py-2 hover:bg-white/10">Instagram</a>}
+          {social.facebook && <a href={social.facebook} target="_blank" rel="noopener" class="rounded-full border border-white/20 px-4 py-2 hover:bg-white/10">Facebook</a>}
+        </div>
+      )}
+    </div>
+
+    <nav aria-label="Link del footer" class="lg:col-span-2">
+      <h2 class="font-sans text-xs font-semibold tracking-[0.2em] text-sage-300 uppercase">Esplora</h2>
+      <ul class="mt-5 space-y-2.5 text-[0.95rem]">
+        {site.nav.map((i) => <li><a href={i.href} class="transition hover:text-white">{i.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="lg:col-span-3">
+      <h2 class="font-sans text-xs font-semibold tracking-[0.2em] text-sage-300 uppercase">Contatti</h2>
+      <ul class="mt-5 space-y-4 text-[0.95rem]">
+        <li><a href={site.contact.phoneHref} class="flex items-start gap-3 transition hover:text-white"><Phone size={18} class="mt-1 shrink-0 text-sage-300" aria-hidden="true" />{site.contact.phoneDisplay}</a></li>
+        <li><a href={`mailto:${site.contact.email}`} class="flex items-start gap-3 break-all transition hover:text-white"><Mail size={18} class="mt-1 shrink-0 text-sage-300" aria-hidden="true" />{site.contact.email}</a></li>
+        <li class="flex items-start gap-3"><MapPin size={18} class="mt-1 shrink-0 text-sage-300" aria-hidden="true" /><address class="not-italic">{site.address.street}<br />{site.address.city} ({site.address.province}), {site.address.country}</address></li>
+      </ul>
+    </div>
+
+    <div class="lg:col-span-3">
+      <h2 class="font-sans text-xs font-semibold tracking-[0.2em] text-sage-300 uppercase">Richiedi disponibilità</h2>
+      <p class="mt-5 text-[0.95rem]">Scrivici per date, informazioni e richieste particolari: ti rispondiamo personalmente.</p>
+      <a href={whatsappDefaultHref} target="_blank" rel="noopener" class="btn mt-5 bg-[#25D366] text-ink hover:-translate-y-0.5 hover:bg-[#3ee07c]">
+        <WhatsAppIcon size={20} /> Scrivici su WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-x flex flex-col gap-4 pt-6 pb-24 text-sm text-white/60 sm:pb-6 md:flex-row md:items-center md:justify-between">
+      <div>
+        <p>© {year} {site.name}. Tutti i diritti riservati.</p>
+        {legalItems.length > 0 && (
+          <p class="mt-1">{legalItems.map(([k, v]) => `${k}: ${v}`).join(' · ')}</p>
+        )}
+      </div>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        <li><a href="/privacy-policy" class="transition hover:text-white">Privacy Policy</a></li>
+        <li><a href="/cookie-policy" class="transition hover:text-white">Cookie Policy</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

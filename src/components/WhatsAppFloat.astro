@@ -1,0 +1,16 @@
+---
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { whatsappDefaultHref } from '../config/site';
+---
+<a
+  href={whatsappDefaultHref}
+  target="_blank"
+  rel="noopener"
+  id="wa-float"
+  class="group fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lift transition duration-300 hover:-translate-y-1 hover:scale-105 hover:bg-[#1ebe5a] sm:right-6 sm:bottom-6 sm:h-16 sm:w-16"
+  aria-label="Scrivici su WhatsApp (si apre in una nuova scheda)"
+>
+  <span class="absolute inset-0 rounded-full bg-[#25D366] opacity-40 motion-safe:animate-ping [animation-duration:2.4s] [animation-iteration-count:3]" aria-hidden="true"></span>
+  <WhatsAppIcon size={30} class="relative" />
+  <span class="pointer-events-none absolute right-full mr-3 hidden rounded-full bg-ink px-3 py-1.5 text-sm font-medium whitespace-nowrap text-white opacity-0 transition group-hover:opacity-100 md:block">Scrivici su WhatsApp</span>
+</a>
