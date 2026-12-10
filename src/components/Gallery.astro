@@ -19,40 +19,53 @@ const items = await Promise.all(
       <p class="reveal mt-5 text-ink-soft" style="--delay:140ms">Gli ambienti, il giardino e i dettagli di A Casa di Armando Relays, così come li troverai.</p>
     </div>
 
-    <div class="reveal mt-10 flex flex-wrap justify-center gap-2" role="group" aria-label="Filtra le foto per categoria" style="--delay:180ms">
-      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Tutte <span class="opacity-60">({items.length})</span></button>
-      {categories.map((c) => (
-        <button type="button" class="filter-btn" data-filter={c.id} aria-pressed="false">
-          {c.label} <span class="opacity-60">({items.filter((i) => i.category === c.id).length})</span>
-        </button>
-      ))}
+    <div class="mt-12 space-y-12">
+      {categories.map((c) => {
+        const group = items.filter((i) => i.category === c.id);
+        return (
+          <div class="gallery-row reveal">
+            <div class="flex items-end justify-between gap-4">
+              <h3 id={`gallery-${c.id}`} class="text-2xl sm:text-3xl">
+                {c.label} <span class="font-sans text-sm text-ink-soft">({group.length})</span>
+              </h3>
+              <div class="row-nav hidden gap-2 sm:flex">
+                <button type="button" class="row-btn" data-dir="-1" aria-label={`Scorri indietro le foto: ${c.label}`}>
+                  <ChevronLeft size={22} aria-hidden="true" />
+                </button>
+                <button type="button" class="row-btn" data-dir="1" aria-label={`Scorri avanti le foto: ${c.label}`}>
+                  <ChevronRight size={22} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+            <ul class="row-track mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain py-3 sm:gap-4" aria-labelledby={`gallery-${c.id}`}>
+              {group.map((p) => (
+                <li class="h-[min(14rem,52vw)] shrink-0 snap-start sm:h-80" style={`aspect-ratio:${p.src.width}/${p.src.height}`}>
+                  <button
+                    type="button"
+                    class="group img-zoom relative block h-full w-full overflow-hidden rounded-soft bg-sand shadow-soft focus-visible:-outline-offset-4"
+                    data-full={p.full}
+                    data-alt={p.alt}
+                    aria-label={`Apri foto: ${p.alt}`}
+                  >
+                    <Image
+                      src={p.src}
+                      alt={p.alt}
+                      widths={[320, 480, 640, 960]}
+                      sizes={`(min-width:640px) ${Math.round((320 * p.src.width) / p.src.height)}px, 80vw`}
+                      loading="lazy"
+                      class="block h-full w-full object-cover"
+                    />
+                    <span class="pointer-events-none absolute inset-0 flex items-end justify-end bg-gradient-to-t from-black/40 to-transparent p-3 opacity-0 transition duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true">
+                      <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink"><Expand size={16} /></span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
     </div>
-
-    <ul id="gallery-grid" class="mt-10 columns-2 gap-3 sm:gap-4 md:columns-3 lg:columns-4">
-      {items.map((p, i) => (
-        <li class="gallery-item mb-3 break-inside-avoid sm:mb-4" data-category={p.category}>
-          <button
-            type="button"
-            class="group img-zoom relative block w-full overflow-hidden rounded-soft bg-sand shadow-soft focus-visible:outline-offset-4"
-            data-full={p.full}
-            data-alt={p.alt}
-            aria-label={`Apri foto: ${p.alt}`}
-          >
-            <Image
-              src={p.src}
-              alt={p.alt}
-              widths={[320, 480, 640, 800]}
-              sizes="(min-width:1280px) 300px, (min-width:1024px) 24vw, (min-width:768px) 32vw, 48vw"
-              loading={i < 4 ? 'eager' : 'lazy'}
-              class="block h-auto w-full"
-            />
-            <span class="pointer-events-none absolute inset-0 flex items-end justify-end bg-gradient-to-t from-black/40 to-transparent p-3 opacity-0 transition duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true">
-              <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink"><Expand size={16} /></span>
-            </span>
-          </button>
-        </li>
-      ))}
-    </ul>
   </div>
 </section>
 
@@ -78,18 +91,16 @@ const items = await Promise.all(
 
 <style>
   @reference "../styles/global.css";
-  .filter-btn {
-    @apply min-h-11 rounded-full border border-ink/15 bg-white/60 px-5 py-2 text-sm font-semibold text-ink transition duration-300 hover:border-ink/40;
+  .row-btn {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 bg-white/60 text-ink transition duration-300 hover:border-ink/40 disabled:cursor-default disabled:opacity-30 disabled:hover:border-ink/15;
   }
-  .filter-btn[aria-pressed='true'] { @apply border-sage-700 bg-sage-700 text-white; }
-  .gallery-item { animation: g-in 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-  @keyframes g-in { from { opacity: 0; transform: scale(0.97); } }
+  .row-track { scrollbar-width: thin; }
   #lightbox.is-open { display: flex; animation: lb-in 0.35s ease-out; }
   @keyframes lb-in { from { opacity: 0; } }
 </style>
 
 <script>
-  const grid = document.getElementById('gallery-grid')!;
+  const gallery = document.getElementById('gallery')!;
   const lb = document.getElementById('lightbox')!;
   const img = document.getElementById('lb-img') as HTMLImageElement;
   const caption = document.getElementById('lb-caption')!;
@@ -99,20 +110,29 @@ const items = await Promise.all(
   let index = 0;
   let lastFocus: HTMLElement | null = null;
 
-  // Filtri
-  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
-  filterBtns.forEach((btn) =>
-    btn.addEventListener('click', () => {
-      const f = btn.dataset.filter!;
-      filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      grid.querySelectorAll<HTMLElement>('.gallery-item').forEach((li) => {
-        li.hidden = f !== 'all' && li.dataset.category !== f;
-      });
-    }),
-  );
-
-  const visible = () =>
-    [...grid.querySelectorAll<HTMLLIElement>('.gallery-item')].filter((li) => !li.hidden).map((li) => li.querySelector('button')!);
+  // Scorrimento orizzontale delle file
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  gallery.querySelectorAll<HTMLElement>('.gallery-row').forEach((row) => {
+    const track = row.querySelector<HTMLElement>('.row-track')!;
+    const nav = row.querySelector<HTMLElement>('.row-nav')!;
+    const [prev, next] = nav.querySelectorAll<HTMLButtonElement>('.row-btn');
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      nav.style.visibility = max > 1 ? '' : 'hidden';
+      prev.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= max - 1;
+    };
+    nav.querySelectorAll<HTMLButtonElement>('.row-btn').forEach((btn) =>
+      btn.addEventListener('click', () =>
+        track.scrollBy({
+          left: Number(btn.dataset.dir) * track.clientWidth * 0.8,
+          behavior: reduceMotion.matches ? 'auto' : 'smooth',
+        }),
+      ),
+    );
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+  });
 
   const preload = (i: number) => {
     const b = list[(i + list.length) % list.length];
@@ -138,7 +158,8 @@ const items = await Promise.all(
   };
 
   const open = (btn: HTMLButtonElement) => {
-    list = visible();
+    // A schermo intero si sfogliano solo le foto della stessa categoria
+    list = [...btn.closest('.row-track')!.querySelectorAll<HTMLButtonElement>('button[data-full]')];
     lastFocus = btn;
     lb.classList.add('is-open');
     document.documentElement.style.overflow = 'hidden';
@@ -152,7 +173,7 @@ const items = await Promise.all(
     lastFocus?.focus({ preventScroll: true });
   };
 
-  grid.addEventListener('click', (e) => {
+  gallery.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-full]');
     if (btn) open(btn);
   });

@@ -1,11 +1,11 @@
 /**
  * Configurazione centrale del sito: modificare qui nome, contatti, indirizzo e testi principali.
  */
-const phoneE164 = '+393470387054';
-const whatsappNumber = '393470387054';
+const phoneE164 = '+393793266008';
+const whatsappNumber = '393793266008';
 
 const address = {
-  street: 'Via Cerquito, SNC',
+  street: 'Via Cerquito, 10',
   city: 'Gioia Sannitica',
   province: 'CE',
   provinceName: 'Caserta',
@@ -14,7 +14,7 @@ const address = {
   countryCode: 'IT',
 };
 
-const mapsQuery = encodeURIComponent(`Via Cerquito, ${address.city} ${address.province}, ${address.country}`);
+const mapsQuery = encodeURIComponent(`${address.street}, ${address.city} ${address.province}, ${address.country}`);
 
 export const wa = (text: string) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
 
@@ -28,7 +28,7 @@ export const site = {
 
   contact: {
     email: 'acasadiarmando@gmail.com',
-    phoneDisplay: '+39 347 038 7054',
+    phoneDisplay: '+39 379 326 6008',
     phoneE164,
     phoneHref: `tel:${phoneE164}`,
     whatsappNumber,
@@ -62,8 +62,8 @@ export const site = {
    * Finché sono vuoti NON vengono pubblicati.
    */
   legal: {
-    owner: '',
-    vat: '',
+    owner: 'Armando Romano',
+    vat: '04810290611',
     cin: '',
     cir: '',
   },
@@ -73,6 +73,7 @@ export const site = {
     { label: 'La Struttura', href: '/#struttura' },
     { label: 'Servizi', href: '/#servizi' },
     { label: 'Gallery', href: '/#gallery' },
+    { label: 'Territorio', href: '/#territorio' },
     { label: 'Dove Siamo', href: '/#dove-siamo' },
     { label: 'Contatti', href: '/#contatti' },
   ],

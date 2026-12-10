@@ -5,3 +5,5 @@ dist/
 .env
 # Originali ad alta risoluzione (~860 MB): il sito usa le copie ottimizzate in src/assets/photos
 Foto/
+
+.vercel

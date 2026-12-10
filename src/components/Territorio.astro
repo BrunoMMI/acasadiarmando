@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import { Mountain, Fish, Sailboat, Droplets, Waves, Footprints, Wine, CalendarDays } from '@lucide/astro';
+import CustomIcon from './CustomIcon.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { site, wa } from '../config/site';
+import { places, placePhoto } from '../data/territorio';
+
+const activities = [
+  { label: 'Pesca sportiva', Icon: Fish },
+  { label: 'Canoa', Icon: Sailboat },
+  { label: 'Terme', Icon: Droplets },
+  { label: 'Piscine', Icon: Waves },
+  { label: 'Percorsi naturalistici', Icon: Footprints },
+  { label: 'Visite ad aziende birraie e vinicole', Icon: Wine },
+  { label: 'Sagre ed eventi', Icon: CalendarDays },
+];
+---
+
+<section id="territorio" class="py-24 sm:py-32" aria-labelledby="territorio-title">
+  <div class="container-x">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="eyebrow reveal justify-center">Il territorio</p>
+      <h2 id="territorio-title" class="reveal mt-5 text-4xl sm:text-5xl" style="--delay:80ms">Cosa vedere e cosa fare nei dintorni</h2>
+      <p class="reveal mt-5 text-ink-soft" style="--delay:140ms">Borghi, boschi, laghi e sapori: la casa è un buon punto di partenza per scoprire il Matese e la valle del Volturno.</p>
+    </div>
+
+    <h3 class="reveal mt-16 text-3xl">Posti da visitare</h3>
+    <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {places.map((p) => {
+        const img = placePhoto(p.id);
+        return (
+          <li class="reveal flex flex-col overflow-hidden rounded-soft bg-white shadow-soft">
+            <div class="relative aspect-[4/3] bg-sage-100">
+              {img ? (
+                <Image src={img} alt={p.alt ?? p.name} widths={[400, 640, 768]} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" class="absolute inset-0 h-full w-full object-cover" />
+              ) : (
+                <span class="absolute inset-0 flex items-center justify-center text-sage-700"><Mountain size={40} aria-hidden="true" /></span>
+              )}
+              {img && p.credit && (
+                <a href={p.credit.url} target="_blank" rel="noopener" class="absolute right-2 bottom-2 rounded-full bg-black/60 px-2.5 py-1 text-xs text-white">
+                  Foto: {p.credit.author} · {p.credit.license}
+                </a>
+              )}
+            </div>
+            <div class="p-6">
+              <h4 class="font-serif text-2xl">{p.name}</h4>
+              <p class="mt-2 text-ink-soft">{p.text}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+
+    <h3 class="reveal mt-16 text-3xl">Attività sul territorio</h3>
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <li class="reveal">
+        <a href={wa(site.messages.bikes)} target="_blank" rel="noopener" class="flex h-full items-center gap-4 rounded-soft bg-sage-700 p-5 text-white shadow-soft transition duration-300 hover:-translate-y-0.5 hover:bg-sage-900">
+          <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/15"><CustomIcon name="bike" size={22} /></span>
+          <span class="font-semibold">Noleggio bici elettriche<span class="block text-sm font-normal text-white/80">Chiedi su WhatsApp</span></span>
+        </a>
+      </li>
+      {activities.map(({ label, Icon }) => (
+        <li class="reveal">
+          <a href={wa(`Buongiorno, vorrei ricevere informazioni su: ${label}. Vi scrivo dal sito di ${site.name}.`)} target="_blank" rel="noopener" class="flex h-full items-center gap-4 rounded-soft bg-white p-5 shadow-soft transition duration-300 hover:-translate-y-0.5 hover:shadow-lift">
+            <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sage-100 text-sage-700"><Icon size={22} aria-hidden="true" /></span>
+            <span class="font-semibold">{label}<span class="mt-0.5 flex items-center gap-1.5 text-sm font-normal text-ink-soft"><WhatsAppIcon size={14} class="shrink-0 text-[#1a9e4b]" /> Chiedi su WhatsApp</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

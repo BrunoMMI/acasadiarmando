@@ -8,9 +8,9 @@ const updated = new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 
 
   <h2>1. Titolare del trattamento</h2>
   <p>
-    Titolare: <span class="todo">[nome e cognome / ragione sociale]</span><br />
-    Sede: <span class="todo">[indirizzo completo]</span><br />
-    Codice fiscale / P.IVA: <span class="todo">[da inserire, se presente]</span><br />
+    Titolare: {site.legal.owner}<br />
+    Sede: {site.addressLine}<br />
+    Partita IVA: {site.legal.vat}<br />
     Email: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> · Telefono: <a href={site.contact.phoneHref}>{site.contact.phoneDisplay}</a>
   </p>
 
@@ -22,7 +22,7 @@ const updated = new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 
   <p>Allo stesso modo vengono trattati i dati comunicati contattando il Titolare per telefono, email o WhatsApp.</p>
   <h3>Dati di navigazione</h3>
   <p>
-    I sistemi che ospitano il sito possono acquisire, in modo automatico, alcuni dati tecnici (ad esempio indirizzo IP, tipo di browser, data e ora della richiesta) necessari al funzionamento e alla sicurezza del servizio. Fornitore di hosting: <span class="todo">[nome del fornitore di hosting]</span>.
+    I sistemi che ospitano il sito possono acquisire, in modo automatico, alcuni dati tecnici (ad esempio indirizzo IP, tipo di browser, data e ora della richiesta) necessari al funzionamento e alla sicurezza del servizio. Fornitore di hosting: Vercel Inc.
   </p>
 
   <h2>3. Finalità e base giuridica</h2>

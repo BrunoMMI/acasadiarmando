@@ -23,7 +23,7 @@ const updated = new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 
 
   <h2>Contatti</h2>
   <p>
-    Titolare: <span class="todo">[nome e cognome / ragione sociale]</span> · Email: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+    Titolare: {site.legal.owner} · P.IVA: {site.legal.vat} · Email: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
   </p>
   <p class="text-sm">Se in futuro verranno aggiunti strumenti di statistica, pixel social o altri servizi che richiedono il consenso, questa pagina dovrà essere aggiornata e dovrà essere introdotto un banner per la gestione del consenso prima della loro attivazione.</p>
 </LegalPage>

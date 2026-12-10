@@ -6,6 +6,7 @@ import Struttura from '../components/Struttura.astro';
 import Comfort from '../components/Comfort.astro';
 import Esterni from '../components/Esterni.astro';
 import Gallery from '../components/Gallery.astro';
+import Territorio from '../components/Territorio.astro';
 import DoveSiamo from '../components/DoveSiamo.astro';
 import Contatti from '../components/Contatti.astro';
 import { site } from '../config/site';
@@ -39,6 +40,7 @@ const jsonLd = {
     addressCountry: site.address.countryCode,
   },
   hasMap: site.maps.open,
+  vatID: `IT${site.legal.vat}`,
   amenityFeature: [
     'Wi-Fi gratuito', 'Aria condizionata', 'TV', 'Angolo cottura attrezzato', 'Frigorifero', 'Lavastoviglie',
     'Lavatrice', 'Ferro da stiro', 'Biancheria da letto e da bagno', 'Divano letto', 'Giardino',
@@ -59,6 +61,7 @@ const jsonLd = {
   <Comfort />
   <Esterni />
   <Gallery />
+  <Territorio />
   <DoveSiamo />
   <Contatti />
 </Base>
