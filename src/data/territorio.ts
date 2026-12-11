@@ -24,7 +24,7 @@ export const places: Place[] = [
   {
     id: 'grotta-san-michele',
     name: 'Grotta di San Michele',
-    alt: 'Il santuario di San Michele costruito sotto la roccia, con il campanile a vela e il giardino',
+    alt: 'L’edicola con la statua di San Michele sotto la roccia e il sentiero lastricato con la staccionata in legno',
     text: 'Un suggestivo santuario in grotta in località Curti, alle pendici del Monte Erbano, da raggiungere a piedi.',
   },
   {
