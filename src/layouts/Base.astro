@@ -4,6 +4,9 @@ import { site } from '../config/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import serifFont from '../assets/fonts/cormorant-garamond-latin-wght-normal.woff2?url';
+import sansFont from '../assets/fonts/manrope-latin-wght-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -25,11 +28,15 @@ const ogImage = new URL('/og-image.jpg', Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>document.documentElement.classList.remove('no-js');</script>
+    <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#faf7f0" />
+    <meta name="geo.region" content={`IT-${site.address.province}`} />
+    <meta name="geo.placename" content={site.address.city} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -58,6 +65,7 @@ const ogImage = new URL('/og-image.jpg', Astro.site);
     </main>
     <Footer />
     <WhatsAppFloat />
+    <CookieBanner />
 
     <script>
       // Fade-in allo scroll

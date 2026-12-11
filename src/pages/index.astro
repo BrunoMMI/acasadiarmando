@@ -9,6 +9,9 @@ import Gallery from '../components/Gallery.astro';
 import Territorio from '../components/Territorio.astro';
 import DoveSiamo from '../components/DoveSiamo.astro';
 import Contatti from '../components/Contatti.astro';
+import Faq from '../components/Faq.astro';
+import { amenities, faqs } from '../data/info';
+import { places } from '../data/territorio';
 import { site } from '../config/site';
 import { photo } from '../data/photos';
 
@@ -21,8 +24,7 @@ const images = await Promise.all(
 
 const amenity = (name: string) => ({ '@type': 'LocationFeatureSpecification', name, value: true });
 
-const jsonLd = {
-  '@context': 'https://schema.org',
+const business = {
   '@type': 'BedAndBreakfast',
   '@id': new URL('/#struttura', base).href,
   name: site.name,
@@ -41,18 +43,33 @@ const jsonLd = {
   },
   hasMap: site.maps.open,
   vatID: `IT${site.legal.vat}`,
-  amenityFeature: [
-    'Wi-Fi gratuito', 'Aria condizionata', 'TV', 'Angolo cottura attrezzato', 'Frigorifero', 'Lavastoviglie',
-    'Lavatrice', 'Ferro da stiro', 'Biancheria da letto e da bagno', 'Divano letto', 'Giardino',
-    'Spazio esterno coperto', 'Zona barbecue',
-  ].map(amenity),
+  amenityFeature: amenities.map(amenity),
+  areaServed: ['Gioia Sannitica', 'Matese', 'Valle del Volturno', 'Provincia di Caserta'],
   ...(Object.values(site.social).some(Boolean) && { sameAs: Object.values(site.social).filter(Boolean) }),
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    business,
+    { '@type': 'WebSite', '@id': new URL('/#website', base).href, url: base.href, name: site.name, inLanguage: 'it-IT', publisher: { '@id': business['@id'] } },
+    {
+      '@type': 'FAQPage',
+      '@id': new URL('/#faq', base).href,
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@type': 'ItemList',
+      name: `Cosa vedere vicino a ${site.name}`,
+      itemListElement: places.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'TouristAttraction', name: p.name, description: p.text } })),
+    },
+  ],
 };
 ---
 
 <Base
-  title="A Casa di Armando Relays | B&B a Gioia Sannitica (Caserta)"
-  description="B&B a Gioia Sannitica, provincia di Caserta: A Casa di Armando Relays. Ampio giardino, spazio coperto per pranzare all’aperto, barbecue, Wi-Fi e aria condizionata. Richiedi la disponibilità."
+  title="B&B a Gioia Sannitica (Caserta) | A Casa di Armando Relays"
+  description="B&B a Gioia Sannitica (Caserta), vicino al Matese: giardino, barbecue, spazio coperto all’aperto, Wi-Fi e aria condizionata. Chiedi disponibilità."
   overlayHeader
   jsonLd={jsonLd}
 >
@@ -63,5 +80,6 @@ const jsonLd = {
   <Gallery />
   <Territorio />
   <DoveSiamo />
+  <Faq />
   <Contatti />
 </Base>

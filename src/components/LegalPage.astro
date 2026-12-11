@@ -6,11 +6,8 @@ const { title, heading, description } = Astro.props;
 <Base title={title} description={description}>
   <article class="container-x max-w-3xl pt-36 pb-24 sm:pt-44">
     <a href="/" class="text-sm font-semibold text-sage-700 hover:text-terra">← Torna alla home</a>
-    <h1 class="mt-6 text-5xl sm:text-6xl">{heading}</h1>
-    <div class="mt-8 rounded-soft border border-dashed border-terra/50 bg-terra/5 p-5 text-sm text-ink-soft">
-      <strong class="text-terra-dark">Documento da completare.</strong> Questo testo è una bozza predisposta per il sito e non va considerato automaticamente conforme alla normativa. Le parti evidenziate <span class="todo">così</span> devono essere completate con i dati reali del titolare e il documento andrebbe verificato da un professionista prima della pubblicazione definitiva.
-    </div>
-    <div class="prose-legal mt-4">
+    <h1 class="mt-6 text-5xl break-words sm:text-6xl">{heading}</h1>
+    <div class="prose-legal mt-8 break-words">
       <slot />
     </div>
   </article>

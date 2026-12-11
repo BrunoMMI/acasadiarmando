@@ -1,0 +1,24 @@
+---
+import { ChevronDown } from '@lucide/astro';
+import { faqs } from '../data/info';
+---
+
+<section id="faq" class="bg-cream py-24 sm:py-32" aria-labelledby="faq-title">
+  <div class="container-x max-w-3xl">
+    <div class="text-center">
+      <p class="eyebrow reveal justify-center">Domande frequenti</p>
+      <h2 id="faq-title" class="reveal mt-5 text-4xl sm:text-5xl" style="--delay:80ms">Prima di partire</h2>
+    </div>
+    <div class="mt-12 space-y-3">
+      {faqs.map(({ q, a }) => (
+        <details class="reveal group rounded-soft bg-white shadow-soft">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold [&::-webkit-details-marker]:hidden">
+            {q}
+            <ChevronDown size={20} class="shrink-0 text-sage-700 transition-transform group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <p class="px-5 pb-5 text-ink-soft">{a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

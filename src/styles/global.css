@@ -1,10 +1,9 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/cormorant-garamond';
-@import '@fontsource-variable/manrope';
+@import './fonts.css';
 
 @theme {
-  --font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --color-ink: #1f211c;
   --color-ink-soft: #4a4d44;
@@ -88,7 +87,6 @@
   .prose-legal p, .prose-legal li { @apply mb-3 text-ink-soft; }
   .prose-legal ul { @apply mb-4 list-disc pl-6; }
   .prose-legal a { @apply text-sage-700 underline underline-offset-4 hover:text-terra; }
-  .todo { @apply rounded-md border border-dashed border-terra/60 bg-terra/5 px-2 py-0.5 font-mono text-sm text-terra-dark; }
 }
 
 /* ---------- Animazioni ---------- */

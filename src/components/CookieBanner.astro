@@ -1,0 +1,41 @@
+---
+// Consenso per i contenuti di terze parti (Google Maps). La scelta è salvata in localStorage per 6 mesi.
+---
+
+<section id="cookie-banner" class="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[55] hidden max-h-[80svh] overflow-y-auto rounded-soft border border-ink/10 bg-ivory p-5 text-ink shadow-lift sm:right-auto sm:left-6 sm:max-w-md sm:p-6" aria-labelledby="cookie-title">
+  <button type="button" data-consent="rejected" class="absolute top-2 right-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-2xl leading-none hover:bg-sand" aria-label="Chiudi e rifiuta i cookie di terze parti">×</button>
+  <h2 id="cookie-title" class="pr-10 text-2xl">Cookie e privacy</h2>
+  <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+    Usiamo solo strumenti tecnici necessari. Con il tuo consenso carichiamo anche la mappa di Google Maps, che può installare cookie di terze parti. Nessuna profilazione da parte nostra.{' '}
+    <a href="/cookie-policy" class="font-semibold text-sage-700 underline underline-offset-4">Cookie Policy</a>
+  </p>
+  <div class="mt-4 grid grid-cols-2 gap-3">
+    <button type="button" data-consent="rejected" class="btn btn-sage !px-3">Rifiuta</button>
+    <button type="button" data-consent="accepted" class="btn btn-sage !px-3">Accetta</button>
+  </div>
+</section>
+
+<style is:global>
+  #cookie-banner.is-open { display: block; }
+  html[data-cookie-open] #wa-float { display: none; }
+</style>
+
+<script>
+  import { readConsent, saveConsent } from '../scripts/consent';
+
+  const banner = document.getElementById('cookie-banner')!;
+  const toggle = (open: boolean) => {
+    banner.classList.toggle('is-open', open);
+    document.documentElement.toggleAttribute('data-cookie-open', open);
+  };
+
+  if (!readConsent()) toggle(true);
+
+  banner.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      saveConsent(btn.dataset.consent as 'accepted' | 'rejected');
+      toggle(false);
+    }),
+  );
+  document.querySelectorAll('[data-cookie-settings]').forEach((el) => el.addEventListener('click', () => toggle(true)));
+</script>

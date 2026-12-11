@@ -1,29 +1,35 @@
 ---
 import LegalPage from '../components/LegalPage.astro';
 import { site } from '../config/site';
-const updated = new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<LegalPage title={`Cookie Policy | ${site.name}`} heading="Cookie Policy" description={`Informazioni sull’uso dei cookie sul sito di ${site.name}.`}>
-  <p>Ultimo aggiornamento: {updated}.</p>
+<LegalPage title={`Cookie Policy | ${site.name}`} heading="Cookie Policy" description={`Quali cookie e strumenti simili usa il sito di ${site.name} e come gestire il consenso.`}>
+  <p>Informativa ai sensi del GDPR, dell’art. 122 del D.Lgs. 196/2003 e delle Linee guida del Garante del 10 giugno 2021. Ultimo aggiornamento: 11 dicembre 2026.</p>
 
-  <h2>Cookie utilizzati da questo sito</h2>
+  <h2>Cosa sono i cookie</h2>
+  <p>Sono piccoli file che un sito salva sul tuo dispositivo. Esistono strumenti simili, come l’archiviazione locale del browser (“localStorage”), a cui si applicano le stesse regole.</p>
+
+  <h2>Strumenti tecnici (sempre attivi)</h2>
+  <p>Non richiedono consenso.</p>
+  <ul>
+    <li><strong>acda-consent</strong> (localStorage, di prima parte): ricorda la tua scelta sul banner. Durata: 6 mesi.</li>
+    <li>Eventuali cookie tecnici di sicurezza impostati dal fornitore di hosting, per il tempo strettamente necessario.</li>
+  </ul>
+  <p>Il sito <strong>non usa cookie di profilazione, pixel pubblicitari né strumenti di statistica</strong>. Font e immagini sono ospitati direttamente sul sito.</p>
+
+  <h2>Cookie di terze parti: Google Maps (solo con consenso)</h2>
+  <p>La mappa nella sezione “Dove siamo” viene caricata solo se premi “Accetta” nel banner o “Carica la mappa”. Da quel momento Google Ireland Ltd. riceve il tuo indirizzo IP e può installare cookie, anche per finalità proprie, con le durate indicate nella sua documentazione. Vedi l’<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">informativa privacy di Google</a> e la pagina sui <a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener">cookie di Google</a>.</p>
+
+  <h2>Gestire il consenso</h2>
+  <p>Chiudendo il banner con la “×” o premendo “Rifiuta” restano attivi solo gli strumenti tecnici. Puoi cambiare scelta quando vuoi:</p>
+  <p><button type="button" data-cookie-settings class="btn btn-sage">Preferenze cookie</button></p>
+  <p>Puoi anche cancellare o bloccare i cookie dalle impostazioni del browser; i cookie già installati da Google si rimuovono da lì.</p>
+
+  <h2>Link esterni</h2>
+  <p>I link a WhatsApp, Google Maps e Wikimedia Commons aprono servizi di terzi solo quando li selezioni.</p>
+
+  <h2>Titolare e contatti</h2>
   <p>
-    Questo sito <strong>non utilizza cookie di profilazione né strumenti di statistica o tracciamento</strong>. I caratteri tipografici e le immagini sono ospitati direttamente sul sito, senza richiamare servizi esterni durante la normale navigazione.
+    {site.legal.owner} · P.IVA {site.legal.vat} · <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />
+    Per i tuoi diritti consulta la <a href="/privacy-policy">Privacy Policy</a>.
   </p>
-  <p>Eventuali cookie tecnici strettamente necessari impostati dal fornitore di hosting non richiedono il consenso dell’utente.</p>
-
-  <h2>Contenuti di terze parti: Google Maps</h2>
-  <p>
-    Nella sezione “Dove siamo” la mappa di Google Maps <strong>non viene caricata automaticamente</strong>. Solo se l’utente preme il pulsante “Carica la mappa”, il browser si collega ai server di Google, che può impostare cookie e raccogliere dati secondo la propria informativa (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>). La scelta vale per la singola visita: ricaricando la pagina la mappa torna disattivata.
-  </p>
-  <p>I pulsanti “Apri su Google Maps”, “Indicazioni stradali” e i link a WhatsApp aprono servizi esterni solo su azione dell’utente.</p>
-
-  <h2>Come gestire i cookie</h2>
-  <p>È possibile cancellare o bloccare i cookie dalle impostazioni del proprio browser. Il blocco dei cookie tecnici potrebbe compromettere alcune funzionalità del sito.</p>
-
-  <h2>Contatti</h2>
-  <p>
-    Titolare: {site.legal.owner} · P.IVA: {site.legal.vat} · Email: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
-  </p>
-  <p class="text-sm">Se in futuro verranno aggiunti strumenti di statistica, pixel social o altri servizi che richiedono il consenso, questa pagina dovrà essere aggiornata e dovrà essere introdotto un banner per la gestione del consenso prima della loro attivazione.</p>
 </LegalPage>

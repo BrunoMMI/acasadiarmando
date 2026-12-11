@@ -1,6 +1,7 @@
 # A Casa di Armando Relays – sito web
 
 Sito statico realizzato con **Astro 7 + Tailwind CSS 4** (nessun backend, nessun tracciamento).
+Font in `src/assets/fonts`, consenso cookie in `src/components/CookieBanner.astro` (governa Google Maps).
 
 ## Avvio in locale
 
@@ -18,6 +19,7 @@ npm run preview    # anteprima della build
 | Nome, contatti, indirizzo, link Maps, messaggi WhatsApp, social, dati legali (CIN, CIR, P.IVA) | `src/config/site.ts` |
 | Elenco foto, categorie della gallery e testi alternativi | `src/data/photos.ts` |
 | Sezioni della homepage | `src/components/*.astro` |
+| FAQ e servizi (usati anche in dati strutturati e `llms.txt`) | `src/data/info.ts` |
 | Privacy e Cookie Policy | `src/pages/privacy-policy.astro`, `src/pages/cookie-policy.astro` |
 | Colori e tipografia | `src/styles/global.css` (`@theme`) |
 

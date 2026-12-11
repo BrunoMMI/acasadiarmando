@@ -43,7 +43,7 @@ const bg = photo('A7V05354');
           <span class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-white/15"><Map size={26} aria-hidden="true" /></span>
           <p class="mt-4 font-serif text-3xl">Mappa interattiva</p>
           <p class="mt-3 text-sm text-white/85">
-            La mappa è fornita da Google Maps. Caricandola, Google potrebbe raccogliere dati e impostare cookie.
+            La mappa è fornita da Google Maps. Caricandola, Google potrebbe raccogliere dati e impostare cookie.{' '}
             <a href="/cookie-policy" class="underline underline-offset-4">Maggiori informazioni</a>.
           </p>
           <button type="button" id="map-load" class="btn mt-6 bg-white text-ink hover:-translate-y-0.5 hover:bg-sand">Carica la mappa</button>
@@ -63,9 +63,19 @@ const bg = photo('A7V05354');
 </section>
 
 <script>
-  document.getElementById('map-load')?.addEventListener('click', () => {
-    const consent = document.getElementById('map-consent')!;
+  import { readConsent } from '../scripts/consent';
+
+  const loadMap = () => {
+    const placeholder = document.getElementById('map-consent');
     const tpl = document.getElementById('map-template') as HTMLTemplateElement;
-    consent.replaceWith(tpl.content.cloneNode(true));
+    placeholder?.replaceWith(tpl.content.cloneNode(true));
+  };
+
+  document.getElementById('map-load')?.addEventListener('click', loadMap);
+  if (readConsent() === 'accepted') loadMap();
+  document.addEventListener('consent-change', (e) => {
+    if ((e as CustomEvent).detail === 'accepted') loadMap();
+    // consenso revocato con la mappa già caricata: ricarico per rimuoverla
+    else if (!document.getElementById('map-consent')) location.reload();
   });
 </script>
